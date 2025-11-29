@@ -1,0 +1,32 @@
+=== ANALISE DE DEMANDA ===
+Zona Norte: 270 kW
+Zona Sul: 500 kW
+Zona Leste: 600 kW
+Zona Oeste: 100 kW
+Centro: 380 kW
+TOTAL: 1850 kW
+
+=== CAPACIDADE DISPONIVEL (DIA) ===
+Hidreletrica: 1000 kW
+Solar: 300 kW
+Eolica: 200 kW
+Termica: 800 kW
+TOTAL: 2300 kW
+MARGEM: 450 kW (20%)
+
+=== DECISOES DE CONTROLE ===
+1. Priorizar fontes renovaveis (dia)
+2. Alocar solar para zona_leste (comercial)
+3. Alocar hidreletrica para cargas criticas (hospital)
+4. Manter termica em standby
+
+=== BALANCEAMENTO ===
+v Todas as regioes atendidas
+v Prioridades respeitadas
+v 22% energia renovavel
+
+=== RESUMO ===
+Demanda: 1850 kW
+Fornecimento: 1850 kW
+Renovaveis: 22%
+Status: BALANCEADO

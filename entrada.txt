@@ -1,0 +1,71 @@
+
+
+% ESTRUTURA DA REDE 
+
+% Nível 1: Usina Central -> Zonas
+no_pai(zona_norte, usina_central).
+no_pai(zona_sul, usina_central).
+no_pai(zona_leste, usina_central).
+no_pai(zona_oeste, usina_central).
+no_pai(centro, usina_central).
+
+% Nível 2: Zonas -> Consumidores
+no_pai(hospital_regional, zona_norte).
+no_pai(residencial_norte, zona_norte).
+no_pai(fabrica_sul, zona_sul).
+no_pai(datacenter_sul, zona_sul).
+no_pai(comercio_leste, zona_leste).
+no_pai(shopping_leste, zona_leste).
+no_pai(residencial_oeste, zona_oeste).
+no_pai(hospital_central, centro).
+no_pai(edificio_gov, centro).
+
+
+% CONSUMIDORES
+
+% Zona Norte: 270 kW
+consumidor(hospital_regional, eletrica, 150).
+consumidor(residencial_norte, eletrica, 120).
+
+% Zona Sul: 500 kW
+consumidor(fabrica_sul, eletrica, 300).
+consumidor(datacenter_sul, eletrica, 200).
+
+% Zona Leste: 600 kW
+consumidor(comercio_leste, eletrica, 350).
+consumidor(shopping_leste, eletrica, 250).
+
+% Zona Oeste: 100 kW
+consumidor(residencial_oeste, eletrica, 100).
+
+% Centro: 380 kW
+consumidor(hospital_central, eletrica, 180).
+consumidor(edificio_gov, eletrica, 200).
+
+
+% FONTES DE ENERGIA
+
+fonte(hidreletrica, 1000, eletrica).
+fonte(solar, 300, solar).
+fonte(eolica, 200, eolica).
+fonte(termica, 800, eletrica).
+
+
+conectado(hidreletrica, usina_central).
+conectado(solar, zona_leste).  % Solar prioritário para comércio
+conectado(eolica, usina_central).
+conectado(termica, usina_central).
+
+
+% PRIORIDADES
+
+prioridade_consumidor(hospital_regional, critica).
+prioridade_consumidor(hospital_central, critica).
+prioridade_consumidor(datacenter_sul, alta).
+prioridade_consumidor(edificio_gov, alta).
+prioridade_consumidor(fabrica_sul, media).
+prioridade_consumidor(comercio_leste, media).
+prioridade_consumidor(shopping_leste, media).
+prioridade_consumidor(residencial_norte, baixa).
+prioridade_consumidor(residencial_oeste, baixa).
+
